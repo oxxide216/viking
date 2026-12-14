@@ -800,6 +800,7 @@ VikInstance *vik_make_instance(WinxWindow *window,
   }
 
   VikInstance *result = malloc(sizeof(*result));
+  memset(result, 0, sizeof(*result));
   result->window = window;
   result->instance = instance;
   result->surface = surface;
@@ -1000,6 +1001,7 @@ VikInstance *vik_make_headless_instance(VikRequestFlags request) {
   }
 
   VikInstance *result = malloc(sizeof(*result));
+  memset(result, 0, sizeof(*result));
   result->instance = instance;
   result->physical_device = physical_device;
   result->graphics_queue_family_index = graphics_queue_family_index;
@@ -1040,6 +1042,7 @@ VikShader *vik_make_shader_vf(VikInstance *instance, Str vertex_bc, Str fragment
   }
 
   VikShader *result = malloc(sizeof(*result));
+  memset(result, 0, sizeof(*result));
   result->instance = instance;
   result->vertex_module = vertex_module;
   result->fragment_module = fragment_module;
@@ -1087,6 +1090,7 @@ VikShader *vik_make_shader_vgf(VikInstance *instance, Str vertex_bc,
   }
 
   VikShader *result = malloc(sizeof(*result));
+  memset(result, 0, sizeof(*result));
   result->instance = instance;
   result->vertex_module = vertex_module;
   result->geometry_module = geometry_module;
@@ -1112,6 +1116,7 @@ VikShader *vik_make_shader_c(VikInstance *instance, Str compute_bc) {
   }
 
   VikShader *result = malloc(sizeof(*result));
+  memset(result, 0, sizeof(*result));
   result->instance = instance;
   result->compute_module = compute_module;
   result->kind = VikShaderKindC;
@@ -1247,6 +1252,7 @@ VikBuffer *vik_make_buffer(VikInstance *instance, u32 size,
     vkMapMemory(instance->device, buffer_memory, 0, size, 0, &data);
 
   VikBuffer *result = malloc(sizeof(*result));
+  memset(result, 0, sizeof(*result));
   result->instance = instance;
   result->buffer = buffer;
   result->buffer_memory = buffer_memory;
@@ -1730,6 +1736,7 @@ VikPipeline *vik_make_pipeline(VikInstance *instance, VikShader *shader,
   }
 
   VikPipeline *result = malloc(sizeof(*result));
+  memset(result, 0, sizeof(*result));
   result->instance = instance;
   result->descriptor_pool = descriptor_pool;
   result->descriptor_set_layout = descriptor_set_layout;
@@ -1773,6 +1780,7 @@ VikExecutor *vik_make_executor(VikInstance *instance) {
   }
 
   VikExecutor *result = malloc(sizeof(*result));
+  memset(result, 0, sizeof(*result));
   result->instance = instance;
   result->pool = command_pool;
   memcpy(result->buffers, command_buffers, sizeof(command_buffers));
@@ -1880,6 +1888,7 @@ VikMesh *vik_make_mesh_sized(VikInstance *instance, void *data,
   vkFreeMemory(instance->device, temp_buffer_memory, NULL);
 
   VikMesh *result = malloc(sizeof(*result));
+  memset(result, 0, sizeof(*result));
   result->instance = instance;
   result->vertex_buffer = vertex_buffer;
   result->vertex_buffer_memory = vertex_buffer_memory;
@@ -2046,6 +2055,7 @@ VikImage *vik_make_image_ex(VikInstance *instance, void *data,
   }
 
   VikImage *result = malloc(sizeof(*result));
+  memset(result, 0, sizeof(*result));
   result->instance = instance;
   result->image = image;
   result->memory = memory;
