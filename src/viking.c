@@ -376,10 +376,10 @@ static bool make_window_size_dependant_resources_except_framebuffers(WindowSizeD
   }
 
   VkCompositeAlphaFlagBitsKHR composite_alphas[] = {
-    VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR,
-    VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR,
-    VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR,
     VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR,
+    VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR,
+    VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR,
+    VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR,
   };
   for (u32 i = 0; i < ARRAY_LEN(composite_alphas); ++i) {
     if (capabilities.supportedCompositeAlpha & composite_alphas[i]) {
