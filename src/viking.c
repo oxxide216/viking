@@ -2043,7 +2043,7 @@ VikImage *vik_make_image_ex(VikInstance *instance, void *data,
   VkSamplerCreateInfo sampler_create_info = {0};
   sampler_create_info.sType = VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO;
   sampler_create_info.magFilter = get_image_filter_vulkan_filter(filter);
-  sampler_create_info.minFilter = sampler_create_info.minFilter;
+  sampler_create_info.minFilter = sampler_create_info.magFilter;
   sampler_create_info.addressModeU = VK_SAMPLER_ADDRESS_MODE_REPEAT;
   sampler_create_info.addressModeV = VK_SAMPLER_ADDRESS_MODE_REPEAT;
   sampler_create_info.addressModeW = VK_SAMPLER_ADDRESS_MODE_REPEAT;
